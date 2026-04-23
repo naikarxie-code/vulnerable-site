@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comments | Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="comments.html">Comments</a>
+        <a href="forgot.html">Forgot Password</a>
+    </nav>
+
+    <div class="auth-container">
+        <div style="max-width: 800px; width: 100%;">
+            <div class="auth-card" style="max-width: 100%;">
+                <h2>Community Comments</h2>
+                <p class="subtitle">Share your thoughts on the lab</p>
+                
+                <form action="/comment" method="POST">
+                    <div class="input-group">
+                        <label for="author">Name</label>
+                        <input type="text" id="author" name="author" placeholder="Anonymous" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="content">Comment</label>
+                        <textarea id="content" name="content" rows="4" placeholder="Type your comment here..." required></textarea>
+                    </div>
+                    <button type="submit">Post Comment</button>
+                </form>
+            </div>
+
+            <div id="comments-container" class="comment-list">
+                <!-- Comments will be injected here -->
+                <p style="text-align: center; color: var(--text-secondary);">Loading comments...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Specific init for comments page
+        loadComments();
+    </script>
+</body>
+</html>

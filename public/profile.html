@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile | Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="comments.html">Comments</a>
+        <a href="forgot.html">Forgot Password</a>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>User Profile</h2>
+            <p class="subtitle">Personal account information</p>
+            
+            <div id="profile-content">
+                <p style="text-align: center; color: var(--text-secondary);">Loading user details...</p>
+            </div>
+
+            <button style="margin-top: 2rem; background: transparent; border: 1px solid var(--primary); color: var(--primary);" onclick="window.location.href='index.html'">Logout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Specific init for profile page
+        const urlParams = new URLSearchParams(window.location.search);
+        const userId = urlParams.get('id');
+        if (userId) {
+            loadProfile(userId);
+        } else {
+            document.getElementById('profile-content').innerHTML = '<p style="color: var(--error);">No user ID specified.</p>';
+        }
+    </script>
+</body>
+</html>

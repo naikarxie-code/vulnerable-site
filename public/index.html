@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSecurity Practice | Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="comments.html">Comments</a>
+        <a href="forgot.html">Forgot Password</a>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h1>CyberSecurity Lab</h1>
+            <p class="subtitle">Educational Practice Platform</p>
+            
+            <div class="warning-banner">
+                <strong>ATTENTION:</strong> This site is built with intentional security flaws for educational purposes. 
+                Use these tools in a legal, controlled environment only.
+            </div>
+
+            <p style="margin-bottom: 1rem; line-height: 1.6;">
+                Welcome to the student practical site. This workspace contains several common web vulnerabilities:
+            </p>
+            <ul style="list-style: none; margin-bottom: 2rem;">
+                <li style="margin-bottom: 0.5rem;">🔹 <strong>SQL Injection</strong> (Login & Profile)</li>
+                <li style="margin-bottom: 0.5rem;">🔹 <strong>Stored XSS</strong> (Comments)</li>
+                <li style="margin-bottom: 0.5rem;">🔹 <strong>Broken Authentication</strong> (Forgot Password)</li>
+                <li style="margin-bottom: 0.5rem;">🔹 <strong>IDOR</strong> (Profile Navigation)</li>
+            </ul>
+
+            <button onclick="window.location.href='login.html'">Get Started</button>
+        </div>
+    </div>
+</body>
+</html>

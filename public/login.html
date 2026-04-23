@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Lab</title>
+    <link rel="stylesheet" href="style.css">
+
+```
+<style>
+    /* Password eye button styles */
+    .password-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .password-wrapper input {
+        width: 100%;
+        padding-right: 40px;
+    }
+
+    .eye-btn {
+        position: absolute;
+        right: 10px;
+        cursor: pointer;
+        user-select: none;
+        font-size: 18px;
+    }
+</style>
+```
+
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="comments.html">Comments</a>
+        <a href="forgot.html">Forgot Password</a>
+    </nav>
+
+```
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Login</h2>
+        <p class="subtitle">Enter your credentials to access the lab</p>
+        
+        <form action="/login" method="POST">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="e.g. student" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" placeholder="••••••••" required>
+                    <span id="togglePassword" class="eye-btn">👁️</span>
+                </div>
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <a href="forgot.html" class="helper-link">Forgot Password?</a>
+
+        <div style="margin-top: 2rem; font-size: 0.8rem; color: var(--text-secondary); background: rgba(0,0,0,0.2); padding: 10px; border-radius: 5px;">
+            <strong>Demo Accounts:</strong><br>
+            admin / admin123<br>
+            student / password123
+        </div>
+    </div>
+</div>
+
+<script>
+    const toggle = document.getElementById("togglePassword");
+    const password = document.getElementById("password");
+
+    toggle.addEventListener("click", function () {
+        const type = password.getAttribute("type") === "password" ? "text" : "password";
+        password.setAttribute("type", type);
+
+        // change icon
+        this.textContent = type === "password" ? "👁️" : "🙈";
+    });
+</script>
+
+```
+<script src="script.js"></script>
+
+</body>
+</html>
